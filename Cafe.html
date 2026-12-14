@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería Estudiantil CECyTEM</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: #f8f1e8;
+            color: #3e2b22;
+            line-height: 1.7;
+        }
+
+        /* MENU SUPERIOR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 7%;
+            background-color: #4b2e23;
+            color: #fff8ef;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 12px #3e2b2230;
+        }
+
+        .logo {
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            font-size: 19px;
+            font-weight: bold;
+            line-height: 1.35;
+        }
+
+        .logo small {
+            display: block;
+            color: #e6c9a8;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 22px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #fff8ef;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .menu a:hover {
+            color: #d6ad82;
+        }
+
+        /* PORTADA */
+        .portada {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(135deg, #ead8c3, #f8f1e8);
+        }
+
+        .portada h1 {
+            color: #5a3426;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .portada p {
+            max-width: 650px;
+            margin: 0 auto 18px;
+            font-size: 18px;
+        }
+
+        .frase {
+            color: #80543c;
+            font-style: italic;
+            font-size: 19px;
+            margin-top: 18px;
+        }
+
+        .portada img {
+            width: min(280px, 80%);
+            height: 185px;
+            object-fit: cover;
+            margin: 12px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px #3e2b2230;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 55px 8%;
+            scroll-margin-top: 95px;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            color: #5a3426;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .introduccion {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 30px;
+        }
+
+        /* MENU DE PRODUCTOS */
+        .menu-contenedor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .categoria {
+            background-color: #fffaf4;
+            padding: 24px;
+            border-radius: 15px;
+            border: 1px solid #e4d1bd;
+            box-shadow: 0 4px 12px #3e2b2210;
+        }
+
+        .categoria h3 {
+            color: #70432f;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            font-size: 20px;
+            border-bottom: 2px solid #d6b99a;
+            padding-bottom: 9px;
+            margin-bottom: 12px;
+        }
+
+        .categoria ul {
+            list-style: none;
+        }
+
+        .categoria li {
+            padding: 7px 0;
+            border-bottom: 1px dashed #e4d1bd;
+            font-size: 14px;
+        }
+
+        .categoria li:last-child {
+            border-bottom: none;
+        }
+
+        .categoria a {
+            color: #70432f;
+            text-decoration: none;
+        }
+
+        .categoria a:hover {
+            text-decoration: underline;
+        }
+
+        .precio {
+            color: #80543c;
+            font-weight: bold;
+        }
+
+        .nota {
+            margin-top: 25px;
+            text-align: center;
+            color: #795b48;
+            font-style: italic;
+        }
+
+        /* BOTON PARA CALIFICAR */
+        .calificar {
+            background-color: #70432f;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .calificar:hover {
+            background-color: #9b6b4c;
+        }
+
+        /* PREPARACIONES */
+        #preparaciones {
+            background-color: #efe2d2;
+        }
+
+        .receta {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 28px;
+            background-color: #fffaf4;
+            border-radius: 16px;
+            border-left: 6px solid #9b6b4c;
+            box-shadow: 0 4px 14px #3e2b2210;
+            scroll-margin-top: 100px;
+        }
+
+        .receta h2 {
+            color: #5a3426;
+            margin-bottom: 10px;
+        }
+
+        .receta img {
+            display: block;
+            width: min(360px, 100%);
+            max-height: 230px;
+            object-fit: cover;
+            margin: 18px auto;
+            border-radius: 12px;
+        }
+
+        .receta h3 {
+            color: #80543c;
+            margin: 16px 0 8px;
+        }
+
+        .receta ol {
+            padding-left: 23px;
+        }
+
+        .receta li {
+            margin-bottom: 8px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin: 18px 12px 0 0;
+            padding: 9px 15px;
+            background-color: #70432f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .volver:hover {
+            background-color: #9b6b4c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background-color: #4b2e23;
+            color: #fff8ef;
+            font-size: 14px;
+        }
+
+        /* DISEÑO PARA CELULARES */
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .menu {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .portada h1 {
+                font-size: 29px;
+            }
+
+            section {
+                padding: 40px 5%;
+            }
+
+            .receta {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body id="inicio">
+
+    <!-- MENU SUPERIOR -->
+    <header class="navbar">
+
+        <div class="logo">
+            CAFETERÍA ESTUDIANTIL CECyTEM
+            <small>Para la comunidad Leopardo</small>
+        </div>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#preparaciones">Preparaciones</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- INICIO -->
+        <section class="portada">
+
+            <h1>Cafetería Estudiantil CECyTEM</h1>
+
+            <p>
+                El lugar de descanso de muchos estudiantes
+                de la comunidad Leopardo.
+            </p>
+
+            <img src="Tacos.jpeg" alt="Tacos de la cafetería">
+            <img src="Dulces.jpeg" alt="Dulces de la cafetería">
+
+            <p class="frase">
+                “Un antojo, un momento y una sonrisa”.
+            </p>
+
+            <p>
+                Explora nuestro menú y conoce algunos de nuestros alimentos.
+            </p>
+
+        </section>
+
+        <!-- MENU -->
+        <section id="menu">
+
+            <h2 class="titulo-seccion">
+                Menú estudiantil CECyTEM
+            </h2>
+
+            <p class="introduccion">
+                Conoce los alimentos y productos a la venta
+                con los que contamos en nuestra Cafetería Leopardo.
+            </p>
+
+            <div class="menu-contenedor">
+
+                <!-- ALIMENTOS -->
+                <article class="categoria">
+
+                    <h3>Alimentos preparados</h3>
+
+                    <ul>
+                        <li><a href="#T">01. Tacos dorados (pollo)</a> <span class="precio">$40.00</span> — una orden<br>
+                            <button class="calificar" onclick="calificarProducto('Tacos dorados')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#C">02. Chilaquiles</a> <span class="precio">$40.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Chilaquiles')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#P">03. Pambazo (mole)</a> <span class="precio">$35.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Pambazo')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#To">04. Tostadas (tinga o mole)</a> <span class="precio">$40.00</span> — por tostada<br>
+                            <button class="calificar" onclick="calificarProducto('Tostadas')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#Tor">05. Tortas (milanesa)</a> <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Tortas')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#E">06. Enchiladas</a> <span class="precio">$40.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Enchiladas')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#En">07. Enfrijoladas</a> <span class="precio">$40.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Enfrijoladas')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#S">08. Sopa fría</a> <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Sopa fría')">Calificar ⭐</button>
+                        </li>
+
+                        <li><a href="#Ge">09. Gelatinas</a> <span class="precio">$25.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Gelatinas')">Calificar ⭐</button>
+                        </li>
+                    </ul>
+
+                </article>
+
+                <!-- SNACKS -->
+                <article class="categoria">
+
+                    <h3>Snacks</h3>
+
+                    <ul>
+                        <li>01. Fruta (sandía, jícama y pepino) <span class="precio">$25.00</span> — vasito<br>
+                            <button class="calificar" onclick="calificarProducto('Fruta')">Calificar ⭐</button>
+                        </li>
+
+                        <li>02. Papas (adobadas, naturales o enchiladas) <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Papas')">Calificar ⭐</button>
+                        </li>
+
+                        <li>03. Dulces (chocolates mini) <span class="precio">$10.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Dulces')">Calificar ⭐</button>
+                        </li>
+
+                        <li>04. Muffin de chocolate <span class="precio">$35.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Muffin de chocolate')">Calificar ⭐</button>
+                        </li>
+
+                        <li>05. Kinder Delice <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Kinder Delice')">Calificar ⭐</button>
+                        </li>
+
+                        <li>06. Galleta <span class="precio">$20.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Galleta')">Calificar ⭐</button>
+                        </li>
+
+                        <li>07. Gomitas enchiladas <span class="precio">$20.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Gomitas enchiladas')">Calificar ⭐</button>
+                        </li>
+
+                        <li>08. Chicles <span class="precio">$2.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Chicles')">Calificar ⭐</button>
+                        </li>
+
+                        <li>09. Churritos <span class="precio">$20.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Churritos')">Calificar ⭐</button>
+                        </li>
+
+                        <li>10. Cacahuates <span class="precio">$20.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Cacahuates')">Calificar ⭐</button>
+                        </li>
+                    </ul>
+
+                </article>
+
+                <!-- BEBIDAS -->
+                <article class="categoria">
+
+                    <h3>Bebidas</h3>
+
+                    <ul>
+                        <li>01. Agua natural chica <span class="precio">$15.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Agua natural chica')">Calificar ⭐</button>
+                        </li>
+
+                        <li>02. Agua natural grande <span class="precio">$20.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Agua natural grande')">Calificar ⭐</button>
+                        </li>
+
+                        <li>03. Agua de sabor <span class="precio">$35.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Agua de sabor')">Calificar ⭐</button>
+                        </li>
+
+                        <li>04. Jugos (mango o durazno) <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Jugos')">Calificar ⭐</button>
+                        </li>
+
+                        <li>05. Arizona <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Arizona')">Calificar ⭐</button>
+                        </li>
+
+                        <li>06. Coca-Cola mini <span class="precio">$20.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Coca-Cola mini')">Calificar ⭐</button>
+                        </li>
+
+                        <li>07. Té (manzanilla, hierbabuena o limón) <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Té')">Calificar ⭐</button>
+                        </li>
+
+                        <li>08. Cafés (capuchino, vainilla, moka o americano) <span class="precio">$30.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Cafés')">Calificar ⭐</button>
+                        </li>
+
+                        <li>09. Leches (chocolate o fresa) <span class="precio">$20.00</span><br>
+                            <button class="calificar" onclick="calificarProducto('Leches')">Calificar ⭐</button>
+                        </li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+            <p class="nota">
+                Da clic en los alimentos preparados para conocer más sobre su preparación.
+            </p>
+
+        </section>
+
+        <!-- PREPARACIONES -->
+        <section id="preparaciones">
+
+            <h2 class="titulo-seccion">Preparaciones</h2>
+
+            <p class="introduccion">
+                Conoce cómo se preparan algunos de nuestros alimentos.
+            </p>
+
+            <!-- TACOS -->
+            <article class="receta" id="T">
+
+                <h2>Tacos dorados</h2>
+
+                <p>
+                    Para preparar tacos dorados de pollo, se cuece y desmenuza
+                    la pechuga de pollo. Después, se enrolla en tortillas
+                    calientes y se fríe hasta que quede dorada.
+                </p>
+
+                <img src="Tacos.jpeg" alt="Tacos dorados">
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Sazona el pollo:</strong> Escurre bien el pollo desmenuzado. Para darle más sabor, puedes sofreírlo ligeramente con cebolla picada y sal.</li>
+
+                    <li><strong>Arma los tacos:</strong> Coloca una porción de pollo en la orilla de una tortilla caliente y enróllala firmemente.</li>
+
+                    <li><strong>Fríe:</strong> Coloca los tacos con cuidado en un sartén con aceite caliente y dóralos por todos lados.</li>
+
+                    <li><strong>Sirve:</strong> Retira los tacos y colócalos sobre papel absorbente. Acompáñalos con lechuga, crema, queso y salsa.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- CHILAQUILES -->
+            <article class="receta" id="C">
+
+                <h2>Chilaquiles</h2>
+
+                <p>
+                    Para preparar chilaquiles verdes con milanesa, se bañan
+                    totopos de maíz crujientes en salsa verde caliente
+                    y se acompañan con una milanesa empanizada.
+                </p>
+
+                <img src="Chilaquiles.jpeg" alt="Chilaquiles verdes">
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Haz la salsa verde:</strong> Hierve los tomates, los chiles, la cebolla y el ajo. Licúalos con cilantro, caldo de pollo y sal. Cocina la salsa durante unos minutos.</li>
+
+                    <li><strong>Prepara la milanesa:</strong> Sazona la carne, pásala por huevo batido y después por pan molido. Cocínala hasta que esté dorada.</li>
+
+                    <li><strong>Arma los chilaquiles:</strong> Agrega los totopos a la salsa caliente y mezcla suavemente. Si los prefieres crujientes, sirve los totopos y báñalos con la salsa.</li>
+
+                    <li><strong>Sirve:</strong> Coloca la milanesa encima o a un lado y decora con crema, queso, cebolla y aguacate.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- PAMBAZO -->
+            <article class="receta" id="P">
+
+                <h2>Pambazo</h2>
+
+                <p>
+                    El pambazo es un platillo tradicional mexicano preparado
+                    con un pan bañado en salsa de chile guajillo, relleno
+                    de diferentes ingredientes y dorado en un sartén.
+                    Se acompaña con lechuga, crema y queso.
+                </p>
+
+                <img src="Panbazo.jpeg" alt="Pambazo">
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Prepara la salsa:</strong> Hierve los chiles guajillo con un poco de agua. Después, licúalos con ajo, cebolla y sal.</li>
+
+                    <li><strong>Prepara el relleno:</strong> Cocina los ingredientes que quieras utilizar para rellenar el pambazo.</li>
+
+                    <li><strong>Corta el pan:</strong> Abre el pan por la mitad, sin separarlo completamente.</li>
+
+                    <li><strong>Rellena el pambazo:</strong> Coloca el relleno dentro del pan y ciérralo.</li>
+
+                    <li><strong>Baña el pan:</strong> Sumerge el pambazo en la salsa de guajillo hasta cubrirlo por ambos lados.</li>
+
+                    <li><strong>Dora el pambazo:</strong> Colócalo en un sartén con un poco de aceite y dóralo por ambos lados.</li>
+
+                    <li><strong>Agrega los complementos:</strong> Añade lechuga, crema y queso al gusto.</li>
+
+                    <li><strong>Sirve:</strong> Coloca el pambazo en un plato.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- TOSTADAS -->
+            <article class="receta" id="To">
+
+                <h2>Tostadas</h2>
+
+                <p>
+                    Las tostadas son un platillo tradicional mexicano preparado
+                    con tortillas de maíz doradas y crujientes. Se pueden
+                    acompañar con frijoles, pollo, lechuga, crema, queso y salsa.
+                </p>
+
+                <img src="Tostada.jpeg" alt="Tostadas">
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Prepara las tortillas:</strong> Coloca las tortillas de maíz en un sartén con aceite caliente y fríelas hasta que queden doradas y crujientes.</li>
+
+                    <li><strong>Escurre las tortillas:</strong> Retira las tostadas del sartén y colócalas sobre papel absorbente.</li>
+
+                    <li><strong>Prepara los ingredientes:</strong> Lava y desinfecta la lechuga, corta el jitomate y prepara los demás ingredientes.</li>
+
+                    <li><strong>Unta los frijoles:</strong> Coloca una capa de frijoles sobre cada tostada.</li>
+
+                    <li><strong>Agrega los ingredientes:</strong> Añade los ingredientes de tu preferencia.</li>
+
+                    <li><strong>Decora:</strong> Agrega lechuga, crema, queso y salsa al gusto.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- TORTAS -->
+            <article class="receta" id="Tor">
+
+                <h2>Tortas</h2>
+
+                <p>
+                    La torta es un platillo muy popular en México, preparado
+                    con un bolillo o telera partido por la mitad y relleno
+                    de diferentes ingredientes. Se puede acompañar con jamón,
+                    queso, jitomate, aguacate, lechuga, crema y salsa.
+                </p>
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Prepara el pan:</strong> Corta el bolillo o la telera por la mitad, sin separar completamente las dos partes.</li>
+
+                    <li><strong>Unta los ingredientes:</strong> Agrega mayonesa, crema o frijoles en las partes interiores del pan.</li>
+
+                    <li><strong>Coloca el relleno:</strong> Añade ingredientes de tu preferencia, como jamón, queso, pollo o milanesa.</li>
+
+                    <li><strong>Agrega las verduras:</strong> Coloca rebanadas de jitomate, aguacate y un poco de lechuga.</li>
+
+                    <li><strong>Añade los complementos:</strong> Agrega salsa o chiles al gusto.</li>
+
+                    <li><strong>Cierra la torta:</strong> Junta las dos partes del pan y presiona ligeramente.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- ENCHILADAS -->
+            <article class="receta" id="E">
+
+                <h2>Enchiladas</h2>
+
+                <p>
+                    Las enchiladas son un platillo tradicional mexicano
+                    preparado con tortillas de maíz bañadas en salsa,
+                    rellenas de diferentes ingredientes y acompañadas
+                    con crema, queso, cebolla y lechuga.
+                </p>
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Prepara la salsa:</strong> Hierve los chiles con un poco de agua y licúalos con ajo, cebolla y sal.</li>
+
+                    <li><strong>Calienta la salsa:</strong> Coloca la salsa en una olla con un poco de aceite y déjala cocinar durante unos minutos.</li>
+
+                    <li><strong>Prepara las tortillas:</strong> Calienta las tortillas de maíz en un sartén para que estén suaves.</li>
+
+                    <li><strong>Rellena las tortillas:</strong> Coloca pollo deshebrado o queso en el centro de cada tortilla.</li>
+
+                    <li><strong>Forma las enchiladas:</strong> Dobla o enrolla las tortillas para cubrir el relleno.</li>
+
+                    <li><strong>Agrega la salsa:</strong> Baña las enchiladas con la salsa caliente.</li>
+
+                    <li><strong>Decora:</strong> Añade crema, queso rallado, cebolla y lechuga al gusto.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- ENFRIJOLADAS -->
+            <article class="receta" id="En">
+
+                <h2>Enfrijoladas</h2>
+
+                <p>
+                    Las enfrijoladas son un platillo tradicional mexicano
+                    preparado con tortillas de maíz bañadas en una salsa
+                    de frijoles. Se pueden rellenar con pollo o queso
+                    y acompañar con crema, queso rallado, cebolla y aguacate.
+                </p>
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Prepara los frijoles:</strong> Coloca los frijoles cocidos en una licuadora con un poco de su caldo y licúa hasta obtener una mezcla suave.</li>
+
+                    <li><strong>Calienta la salsa:</strong> Vierte los frijoles licuados en una olla con un poco de aceite y deja cocinar durante unos minutos.</li>
+
+                    <li><strong>Prepara las tortillas:</strong> Calienta las tortillas de maíz en un sartén para que estén suaves y fáciles de doblar.</li>
+
+                    <li><strong>Rellena las tortillas:</strong> Coloca pollo deshebrado o queso en el centro de cada tortilla.</li>
+
+                    <li><strong>Forma las enfrijoladas:</strong> Dobla o enrolla las tortillas para cubrir el relleno.</li>
+
+                    <li><strong>Agrega la salsa:</strong> Baña las tortillas con la salsa de frijoles caliente.</li>
+
+                    <li><strong>Decora:</strong> Añade crema, queso rallado, cebolla y aguacate al gusto.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- SOPA FRIA -->
+            <article class="receta" id="S">
+
+                <h2>Sopa fría</h2>
+
+                <p>
+                    La sopa fría es un platillo que se prepara con pasta cocida
+                    y una mezcla cremosa de crema, mayonesa y otros ingredientes.
+                    Se puede acompañar con jamón, verduras o queso y se sirve fría.
+                </p>
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Hierve el agua:</strong> Coloca agua en una olla y agrega un poco de sal. Deja que hierva.</li>
+
+                    <li><strong>Coce la pasta:</strong> Agrega la pasta y cocina durante aproximadamente 10 minutos, hasta que esté suave.</li>
+
+                    <li><strong>Escurre la pasta:</strong> Retira el agua y deja enfriar la pasta.</li>
+
+                    <li><strong>Prepara la mezcla:</strong> En un recipiente, agrega crema, mayonesa, un poco de leche y sal. Mezcla hasta integrar los ingredientes.</li>
+
+                    <li><strong>Agrega los ingredientes:</strong> Incorpora jamón cortado en cubitos, verduras cocidas y la pasta fría.</li>
+
+                    <li><strong>Mezcla todo:</strong> Revuelve cuidadosamente hasta que todos los ingredientes queden bien combinados.</li>
+
+                    <li><strong>Refrigera:</strong> Coloca la sopa fría en el refrigerador durante unos 20 a 30 minutos y sirve.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+            <!-- GELATINA -->
+            <article class="receta" id="Ge">
+
+                <h2>Gelatina</h2>
+
+                <p>
+                    La gelatina es un postre dulce y refrescante que se prepara
+                    mezclando gelatina en polvo con agua caliente y fría.
+                    Se puede elaborar de diferentes sabores y decorar
+                    con frutas o crema.
+                </p>
+
+                <h3>Preparación paso a paso</h3>
+
+                <ol>
+                    <li><strong>Calienta el agua:</strong> Coloca agua en una olla y caliéntala hasta que esté muy caliente, sin necesidad de que hierva.</li>
+
+                    <li><strong>Agrega la gelatina:</strong> Vierte el polvo de gelatina en un recipiente y agrega el agua caliente.</li>
+
+                    <li><strong>Mezcla los ingredientes:</strong> Revuelve constantemente hasta que el polvo se disuelva completamente.</li>
+
+                    <li><strong>Añade agua fría:</strong> Agrega la cantidad de agua fría indicada en el empaque y mezcla nuevamente.</li>
+
+                    <li><strong>Vierte la mezcla:</strong> Coloca la preparación en un molde o recipientes individuales.</li>
+
+                    <li><strong>Refrigera:</strong> Introduce la gelatina en el refrigerador durante aproximadamente 3 a 4 horas, hasta que cuaje.</li>
+
+                    <li><strong>Desmolda:</strong> Retira la gelatina del refrigerador y sepárala cuidadosamente del molde.</li>
+                </ol>
+
+                <a class="volver" href="#inicio">Volver al inicio</a>
+                <a class="volver" href="#menu">Volver al menú</a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Cafetería Estudiantil CECyTEM · Para la comunidad Leopardo
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function calificarProducto(nombre) {
+
+            let estrellas = prompt("¿Cuántas estrellas le das a " + nombre + "? Escribe un número del 1 al 5.");
+
+            if (estrellas !== null && estrellas.trim() !== "" &&
+                Number(estrellas) >= 1 && Number(estrellas) <= 5 &&
+                Number.isInteger(Number(estrellas))) {
+
+                let confirmar = confirm("¿Confirmas tu calificación de " + estrellas + " estrellas para " + nombre + "?");
+
+                if (confirmar == true) {
+                    alert("¡Gracias por calificar " + nombre + "! Tu calificación fue de " + estrellas + " estrellas ⭐");
+                }
+                else {
+                    alert("Tu calificación fue cancelada.");
+                }
+
+            }
+            else {
+                alert("Calificación no válida. Escribe un número del 1 al 5.");
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
